@@ -1,0 +1,27 @@
+# Exclude virtual environments, git metadata, and secrets
+.git
+.github
+venv
+.env
+*.env
+.vscode
+.DS_Store
+
+# Exclude Python caches
+**/__pycache__
+**/*.py[cod]
+**/*.pyo
+.pytest_cache
+
+# Exclude training assets, notebooks, and duplicate root models not needed at runtime
+Data-raw
+Data-processed
+models
+notebooks
+app/train_model.py
+app/templates/test_components.html
+app/Procfile
+requirements.txt
+README.md
+CONTRIBUTING.md
+LICENSE
