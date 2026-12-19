@@ -1,0 +1,19 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+<section class="hs-page-section d-flex align-items-center">
+	<div class="container">
+		<div class="hs-result-card">
+			<p class="text-uppercase font-weight-bold text-center mb-3" style="color: #15803d; font-size: 0.85rem; letter-spacing: 0.08em;">
+				Fertilizer Recommendation
+			</p>
+			<div class="hs-result-content">
+				{{ recommendation }}
+			</div>
+			<div class="mt-4 text-center">
+				<a href="{{ url_for('fertilizer_recommendation') }}" class="hs-btn hs-btn-primary">Check Another Soil Sample</a>
+			</div>
+		</div>
+	</div>
+</section>
+{% endblock %}
