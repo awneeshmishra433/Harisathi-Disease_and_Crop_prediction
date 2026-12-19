@@ -1,0 +1,71 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+<section class="hs-page-section">
+	<div class="container">
+		<div class="hs-form-card">
+			<div class="hs-form-header">
+				<h2>Smart Fertilizer Advisor</h2>
+				<p>Get the right nutrient recommendations for your soil and chosen crop.</p>
+			</div>
+
+			{% if error %}
+			<div class="alert alert-danger" role="alert">
+				{{ error }}
+			</div>
+			{% endif %}
+
+			<form method="POST" action="{{ url_for('fert_recommend') }}">
+				<div class="form-row">
+					<div class="form-group col-12 col-sm-4">
+						<label for="Nitrogen">Nitrogen (N)</label>
+						<input type="number" class="form-control" id="Nitrogen" name="nitrogen"
+							placeholder="e.g. 50" required />
+					</div>
+					<div class="form-group col-12 col-sm-4">
+						<label for="Phosphorous">Phosphorous (P)</label>
+						<input type="number" class="form-control" id="Phosphorous" name="phosphorous"
+							placeholder="e.g. 30" required />
+					</div>
+					<div class="form-group col-12 col-sm-4">
+						<label for="Pottasium">Potassium (K)</label>
+						<input type="number" class="form-control" id="Pottasium" name="pottasium"
+							placeholder="e.g. 25" required />
+					</div>
+				</div>
+
+				<div class="form-group">
+					<label for="crop">Select the Crop You Want to Grow</label>
+					<select name="cropname" class="form-control" id="crop" required>
+						<option value="" selected disabled>Select crop</option>
+						<option>rice</option>
+						<option>maize</option>
+						<option>chickpea</option>
+						<option>kidneybeans</option>
+						<option>pigeonpeas</option>
+						<option>mothbeans</option>
+						<option>mungbean</option>
+						<option>blackgram</option>
+						<option>lentil</option>
+						<option>pomegranate</option>
+						<option>banana</option>
+						<option>mango</option>
+						<option>grapes</option>
+						<option>watermelon</option>
+						<option>muskmelon</option>
+						<option>apple</option>
+						<option>orange</option>
+						<option>papaya</option>
+						<option>coconut</option>
+						<option>cotton</option>
+						<option>jute</option>
+						<option>coffee</option>
+					</select>
+				</div>
+
+				<button type="submit" class="hs-submit-btn mt-2">Get Fertilizer Advice</button>
+			</form>
+		</div>
+	</div>
+</section>
+{% endblock %}
