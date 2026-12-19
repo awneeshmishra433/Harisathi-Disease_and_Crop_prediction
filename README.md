@@ -178,8 +178,10 @@ This project is built for educational and demonstration purposes as a proof of c
 
 ---
 
-## 🤝 Credits & Team
+## 👨‍💻 Developer & Credits
 
+- **Developer:** **Awneesh Mishra** — [github.com/awneeshmishra433](https://github.com/awneeshmishra433)
+- **Parent Platform:** **Agriconnect** — [github.com/awneeshmishra433/Agri-connect](https://github.com/awneeshmishra433/Agri-connect)
 - Built with ❤️ by **Team The RUBIX** (*Product of Agriconnect*)
 - Contact: [therubix69@gmail.com](mailto:awneeshmishra433@gmail.com)
 - Inspired by [Harvestify](https://github.com/Gladiator07/Harvestify) and Kaggle plant disease / crop recommendation datasets.
