@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="theme-color" content="#0b2619">
+	<meta name="keywords" content="Harisathi, smart farming, crop recommendation, fertilizer guidance, plant disease detection" />
+	<title>{{ title }}</title>
+	<link rel="shortcut icon" href="{{ url_for('static', filename='images/favicon.ico') }}" />
+
+	<!-- Google Fonts -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Thasadith:wght@400;700&display=swap" rel="stylesheet">
+
+	<!-- Stylesheets -->
+	<link href="{{ url_for('static', filename='css/bootstrap.css') }}" rel="stylesheet" type="text/css" />
+	<link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet" type="text/css" />
+
+	<script type="text/JavaScript" src="{{ url_for('static', filename='scripts/cities.js') }}"></script>
+</head>
+
+<body>
+	<!-- Fixed Responsive Navigation -->
+	<header class="hs-header" id="hsHeader">
+		<nav class="hs-navbar" aria-label="Primary navigation">
+			<div class="container hs-nav-container">
+				<a class="hs-brand" href="{{ url_for('home') }}">
+					<span class="hs-brand-logo">
+						<img src="{{ url_for('static', filename='images/theRubix (2).png') }}" alt="Harisathi logo">
+					</span>
+					<span class="hs-brand-text">
+						<span class="hs-brand-name">Harisathi</span>
+						<span class="hs-brand-tagline">Smart Farming AI</span>
+					</span>
+				</a>
+
+				<button class="hs-toggler" id="hsNavToggler" type="button"
+					aria-controls="hsNavMenu" aria-expanded="false" aria-label="Toggle navigation menu">
+					<span class="hs-toggler-bar"></span>
+					<span class="hs-toggler-bar"></span>
+					<span class="hs-toggler-bar"></span>
+				</button>
+
+				<div class="hs-nav-collapse" id="hsNavMenu">
+					<ul class="hs-nav-list">
+						<li class="hs-nav-item">
+							<a class="hs-nav-link {% if request.endpoint == 'home' %}active{% endif %}"
+								href="{{ url_for('home') }}">
+								<svg class="hs-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<path d="M3 10.5L12 3l9 7.5"></path>
+									<path d="M5 9.5V20h14V9.5"></path>
+								</svg>
+								<span>Home</span>
+							</a>
+						</li>
+						<li class="hs-nav-item">
+							<a class="hs-nav-link {% if request.endpoint in ['crop_recommend', 'crop_prediction'] %}active{% endif %}"
+								href="{{ url_for('crop_recommend') }}">
+								<svg class="hs-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+									<path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+								</svg>
+								<span>Crop</span>
+							</a>
+						</li>
+						<li class="hs-nav-item">
+							<a class="hs-nav-link {% if request.endpoint in ['fertilizer_recommendation', 'fert_recommend'] %}active{% endif %}"
+								href="{{ url_for('fertilizer_recommendation') }}">
+								<svg class="hs-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<path d="M9 3h6"></path>
+									<path d="M10 3v6l-5 8a3 3 0 0 0 2.57 4.5h8.86A3 3 0 0 0 19 17l-5-8V3"></path>
+									<path d="M7.5 15h9"></path>
+								</svg>
+								<span>Fertilizer</span>
+							</a>
+						</li>
+						<li class="hs-nav-item">
+							<a class="hs-nav-link hs-nav-link-cta {% if request.endpoint in ['disease', 'disease_prediction'] %}active{% endif %}"
+								href="{{ url_for('disease_prediction') }}">
+								<svg class="hs-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+									<path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+									<path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+									<path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+									<circle cx="12" cy="12" r="3"></circle>
+								</svg>
+								<span>Disease Detection</span>
+							</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</nav>
+	</header>
+	<div class="hs-nav-backdrop" id="hsNavBackdrop" aria-hidden="true"></div>
+
+	<main class="hs-main" id="top">
+		{% block body %} {% endblock %}
+	</main>
+
+	<!-- Footer -->
+	<footer class="hs-footer text-center">
+		<div class="container py-4 py-md-5">
+			<h2 class="logo2 text-center mb-2">
+				<a href="{{ url_for('home') }}">Harisathi</a>
+			</h2>
+			<p class="hs-footer-sub">An Environmental Intelligence Startup</p>
+			<div class="hs-footer-divider"></div>
+			<p class="hs-footer-meta"><strong>Product of Agriconnect</strong></p>
+			<p class="hs-footer-meta">Made with ❤️ by team The RUBIX</p>
+			<p class="hs-footer-meta">
+				For further queries mail us:
+				<a href="mailto:awneeshmishra433@gmail.com">therubix69@gmail.com</a>
+			</p>
+			<p class="hs-footer-copy">&copy; Copyright 2025 The Rubix</p>
+		</div>
+	</footer>
+
+	<!-- Move Top Button -->
+	<a href="#top" class="move-top" id="hsMoveTop" aria-label="Back to top">
+		<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+			<path d="M18 15l-6-6-6 6"></path>
+		</svg>
+	</a>
+
+	<script>
+		(function () {
+			var header = document.getElementById('hsHeader');
+			var toggler = document.getElementById('hsNavToggler');
+			var menu = document.getElementById('hsNavMenu');
+			var backdrop = document.getElementById('hsNavBackdrop');
+			var moveTop = document.getElementById('hsMoveTop');
+
+			function setMenuOpen(isOpen) {
+				if (!toggler || !menu) return;
+				toggler.classList.toggle('is-open', isOpen);
+				menu.classList.toggle('is-open', isOpen);
+				if (backdrop) backdrop.classList.toggle('is-open', isOpen);
+				toggler.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+				document.body.classList.toggle('hs-menu-open', isOpen);
+			}
+
+			function handleScroll() {
+				var y = window.pageYOffset || document.documentElement.scrollTop;
+				if (header) header.classList.toggle('scrolled', y > 24);
+				if (moveTop) moveTop.classList.toggle('is-visible', y > 320);
+			}
+
+			if (toggler && menu) {
+				toggler.addEventListener('click', function () {
+					setMenuOpen(!menu.classList.contains('is-open'));
+				});
+
+				if (backdrop) {
+					backdrop.addEventListener('click', function () {
+						setMenuOpen(false);
+					});
+				}
+
+				menu.querySelectorAll('a').forEach(function (link) {
+					link.addEventListener('click', function () {
+						setMenuOpen(false);
+					});
+				});
+
+				document.addEventListener('keydown', function (e) {
+					if (e.key === 'Escape') setMenuOpen(false);
+				});
+
+				window.addEventListener('resize', function () {
+					if (window.innerWidth >= 992) setMenuOpen(false);
+				});
+			}
+
+			window.addEventListener('scroll', handleScroll, { passive: true });
+			handleScroll();
+		})();
+	</script>
+</body>
+
+</html>
