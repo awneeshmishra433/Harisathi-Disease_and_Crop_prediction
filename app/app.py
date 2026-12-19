@@ -101,6 +101,8 @@ if not config.weather_api_key:
 def weather_fetch(city_name):
     """
     Fetch and return the temperature (C) and humidity (%) of a city.
+    Uses OpenWeatherMap Current Weather API (https://openweathermap.org/current).
+    Manage API key (WEATHER_API_KEY): https://home.openweathermap.org/api_keys
     Returns None when the API key is missing, city is not found, or request fails.
     """
     api_key = config.weather_api_key
