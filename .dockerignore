@@ -13,8 +13,8 @@ venv
 **/*.pyo
 .pytest_cache
 
-# Exclude training assets, notebooks, docs, and duplicate root models not needed at runtime
-docs
+# Exclude training assets, notebooks, screenshots, and duplicate root models not needed at runtime
+screenshots
 Data-raw
 Data-processed
 models

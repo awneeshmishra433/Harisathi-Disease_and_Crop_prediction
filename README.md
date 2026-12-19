@@ -38,18 +38,18 @@
 ## 📸 Screenshots
 
 ### Home Page
-![Harisathi Home Page](docs/screenshots/home.jpg)
+![Harisathi Home Page](screenshots/home.jpg)
 
 ### Crop Recommendation
-![Crop Recommendation Form](docs/screenshots/crop-recommendation.jpg)
+![Crop Recommendation Form](screenshots/crop-recommendation.jpg)
 
 ### Smart Fertilizer Advisor
-![Smart Fertilizer Advisor Form](docs/screenshots/fertilizer-advisor.jpg)
+![Smart Fertilizer Advisor Form](screenshots/fertilizer-advisor.jpg)
 
 ### Plant Disease Detection & Result
 | Upload & Live Leaf Preview | AI Diagnosis & Treatment Guidance |
 | :---: | :---: |
-| ![Plant Disease Detection Upload](docs/screenshots/disease-detection.jpg) | ![Plant Disease Detection Result](docs/screenshots/disease-result.jpg) |
+| ![Plant Disease Detection Upload](screenshots/disease-detection.jpg) | ![Plant Disease Detection Result](screenshots/disease-result.jpg) |
 
 ---
 
@@ -113,7 +113,7 @@ Harisathi-Disease_and_Crop_prediction/
 ├── Data-raw/                    # Raw agricultural datasets
 ├── Data-processed/              # Cleaned training datasets
 ├── notebooks/                   # Research & model training notebooks
-├── docs/screenshots/            # Application screenshots used in this README
+├── screenshots/            # Application screenshots used in this README
 ├── Dockerfile                   # Production container (non-root, CPU-only, /health check)
 ├── .dockerignore                # Excludes notebooks, raw data & docs from container image
 └── railway.json                 # Railway Dockerfile build & healthcheck configuration
