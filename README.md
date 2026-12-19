@@ -184,5 +184,5 @@ This project is built for educational and demonstration purposes as a proof of c
 - **Parent Platform:** **Agriconnect** — [github.com/awneeshmishra433/Agri-connect](https://github.com/awneeshmishra433/Agri-connect)
 - Built with ❤️ by **Team The RUBIX** (*Product of Agriconnect*)
 - Contact: [therubix69@gmail.com](mailto:awneeshmishra433@gmail.com)
-- Inspired by [Harvestify](https://github.com/Gladiator07/Harvestify) and Kaggle plant disease / crop recommendation datasets.
+- Inspired by Kaggle plant disease / crop recommendation datasets.
 - Licensed under the project [LICENSE](LICENSE).
