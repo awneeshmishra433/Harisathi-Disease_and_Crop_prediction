@@ -1,0 +1,10 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+Flask==3.1.2
+numpy==2.3.2
+pandas==2.3.2
+scikit-learn==1.5.2
+torch==2.8.0+cpu
+torchvision==0.23.0+cpu
+requests==2.32.5
+Pillow==11.3.0
+gunicorn==23.0.0
