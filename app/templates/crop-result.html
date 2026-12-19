@@ -1,0 +1,22 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+<section class="hs-page-section d-flex align-items-center">
+	<div class="container">
+		<div class="hs-result-card text-center">
+			<p class="text-uppercase font-weight-bold mb-2" style="color: #15803d; font-size: 0.85rem; letter-spacing: 0.08em;">
+				Recommendation Ready
+			</p>
+			<h1>
+				You should grow<br>
+				<span class="hs-result-highlight">{{ prediction }}</span><br>
+				in your farm
+			</h1>
+			<div class="mt-4 d-flex flex-wrap justify-content-center" style="gap: 0.75rem;">
+				<a href="{{ url_for('crop_recommend') }}" class="hs-btn hs-btn-primary">Check Another Field</a>
+				<a href="{{ url_for('fertilizer_recommendation') }}" class="hs-btn" style="background: #eef4f0; color: #0b2619; border: 1px solid #cbd7d0;">Fertilizer Advice</a>
+			</div>
+		</div>
+	</div>
+</section>
+{% endblock %}
