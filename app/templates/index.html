@@ -1,0 +1,133 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+<!-- Banner -->
+<section class="banner_w3lspvt" id="home">
+	<div class="banner-top">
+		<div class="overlay">
+			<div class="container">
+				<div class="w3layouts-banner-info text-center">
+					<span class="hs-hero-badge">🌾 Smart Agriculture Platform</span>
+					<h3>Welcome to HARISATHI</h3>
+					<h4>Your smart companion for better farming decisions.</h4>
+
+					<div class="hs-hero-features">
+						<span class="hs-hero-chip">✅ Crop Recommendation</span>
+						<span class="hs-hero-chip">✅ Fertilizer Guidance</span>
+						<span class="hs-hero-chip">✅ Disease Detection</span>
+						<span class="hs-hero-chip">✅ Treatment Suggestions</span>
+						<span class="hs-hero-chip">✅ Harisathi AI Assistant</span>
+					</div>
+
+					<div class="hs-hero-actions">
+						<a href="{{ url_for('crop_recommend') }}" class="hs-btn hs-btn-primary">Get Crop Advice</a>
+						<a href="{{ url_for('disease_prediction') }}" class="hs-btn hs-btn-outline">Detect Plant Disease</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- //Banner -->
+
+<!-- About Us -->
+<section class="hs-section hs-section-white">
+	<div class="container">
+		<h3 class="heading mb-4 mb-md-5 text-center">About Us</h3>
+		<div class="row align-items-center core-grids">
+			<div class="col-lg-6 core-left">
+				<img src="{{ url_for('static', filename='images/farmer3.jpg') }}" class="img-fluid" alt="Farmer inspecting healthy crops" />
+			</div>
+			<div class="col-lg-6 core-right">
+				<h3>Transforming Agriculture Through Innovation and Intelligence</h3>
+				<p class="mt-3">
+					Agriculture is the backbone of our economy and the foundation of human survival. Yet farmers
+					across the world continue to face challenges such as unpredictable weather, soil degradation,
+					pest infestations, and market uncertainties. We leverage state-of-the-art machine learning and
+					deep learning technologies to support farmers throughout the entire farming process—helping
+					them make informed decisions, understand local soil and climate factors, and maximize yields
+					sustainably.
+				</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Harisathi AI Assistant -->
+<section class="hs-section">
+	<div class="container">
+		<h3 class="heading mb-4 mb-md-5 text-center">Harisathi AI Assistant</h3>
+		<div class="row align-items-center core-grids">
+			<div class="col-lg-6 order-lg-2 core-left">
+				<img src="{{ url_for('static', filename='images/harisathiAi.jpg') }}" class="img-fluid" alt="Harisathi AI smart farming assistant" />
+			</div>
+			<div class="col-lg-6 order-lg-1 core-right">
+				<h3>Your Intelligent Companion for Smart Farming</h3>
+				<p class="mt-3">
+					AI Harisathi is an advanced digital assistant designed to empower farmers with knowledge,
+					guidance, and actionable insights for every stage of agriculture.
+				</p>
+				<div class="hs-feature-list">
+					<div class="hs-feature-item">
+						<strong>✅ Fertilizer Guidance:</strong> Get accurate recommendations on the right type and quantity of fertilizer for your crops.
+					</div>
+					<div class="hs-feature-item">
+						<strong>✅ Disease Detection &amp; Cure:</strong> Identify crop diseases early and receive trusted solutions to protect your yield.
+					</div>
+					<div class="hs-feature-item">
+						<strong>✅ Crop Suggestions:</strong> Choose the most suitable crops based on soil health, climate, and local conditions.
+					</div>
+					<div class="hs-feature-item">
+						<strong>✅ Real-Time Insights:</strong> Access data-driven recommendations that reduce risks and improve profitability.
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Our Services -->
+<section class="hs-section hs-section-white">
+	<div class="container">
+		<h3 class="heading mb-4 mb-md-5 text-center">Our Services</h3>
+		<div class="row blog-grids">
+			<div class="col-lg-4 col-md-6 mb-4">
+				<a href="{{ url_for('crop_recommend') }}" class="hs-service-card">
+					<div class="hs-service-img-wrap">
+						<img src="{{ url_for('static', filename='images/cropbg.jpg') }}" alt="Crop Recommendation" />
+					</div>
+					<div class="hs-service-body">
+						<h4>Crop Recommendation</h4>
+						<p>Discover the type of crops best suited to your soil nutrients, pH level, rainfall, and local weather conditions.</p>
+						<span class="hs-service-link">Explore Crop Tool →</span>
+					</div>
+				</a>
+			</div>
+			<div class="col-lg-4 col-md-6 mb-4">
+				<a href="{{ url_for('fertilizer_recommendation') }}" class="hs-service-card">
+					<div class="hs-service-img-wrap">
+						<img src="{{ url_for('static', filename='images/harisaathibg.jpg') }}" alt="Fertilizer Guidance" />
+					</div>
+					<div class="hs-service-body">
+						<h4>Fertilizer Guidance</h4>
+						<p>Get tailored recommendations about the fertilizer best suited for your particular soil and chosen crop.</p>
+						<span class="hs-service-link">Explore Fertilizer Tool →</span>
+					</div>
+				</a>
+			</div>
+			<div class="col-lg-4 col-md-6 mb-4 mx-md-auto">
+				<a href="{{ url_for('disease_prediction') }}" class="hs-service-card">
+					<div class="hs-service-img-wrap">
+						<img src="{{ url_for('static', filename='images/deseaseDtetctionsbg.jpg') }}" alt="Crop Disease Detection" />
+					</div>
+					<div class="hs-service-body">
+						<h4>Crop Disease Detection</h4>
+						<p>Predict crop diseases and their causes by analyzing leaf images in real time and receive actionable cure suggestions.</p>
+						<span class="hs-service-link">Scan a Plant →</span>
+					</div>
+				</a>
+			</div>
+		</div>
+	</div>
+</section>
+{% endblock %}
